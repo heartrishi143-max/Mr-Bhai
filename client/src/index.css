@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: light; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream-100 font-body text-navy-800 antialiased;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { @apply bg-gold-300 text-navy-900; }
+  * { scrollbar-width: thin; scrollbar-color: #d99a22 #f5ead6; }
+  *::-webkit-scrollbar { width: 9px; height: 9px; }
+  *::-webkit-scrollbar-track { background: #f5ead6; }
+  *::-webkit-scrollbar-thumb { background: #d99a22; border-radius: 999px; }
+}
+
+@layer components {
+  .container-af { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .section { @apply py-16 sm:py-20; }
+  .section-dark { @apply bg-navy-900 text-cream-100; }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.28em] text-gold-600;
+  }
+  .section-title {
+    @apply font-display text-3xl font-bold leading-tight text-navy-900 sm:text-4xl lg:text-[2.75rem];
+  }
+  .section-subtitle { @apply mt-3 max-w-2xl text-sm leading-relaxed text-navy-600/80 sm:text-base; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-gold-400 to-gold-500 text-navy-950 shadow-gold hover:-translate-y-0.5 hover:from-gold-300 hover:to-gold-400 focus:ring-gold-400;
+  }
+  .btn-navy {
+    @apply btn bg-navy-800 text-cream-100 hover:bg-navy-700 focus:ring-navy-600;
+  }
+  .btn-outline {
+    @apply btn border border-gold-500/60 bg-transparent text-gold-600 hover:bg-gold-50 focus:ring-gold-400;
+  }
+  .btn-ghost { @apply btn text-navy-700 hover:bg-navy-800/5 focus:ring-navy-500; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500; }
+  .btn-sm { @apply px-3 py-2 text-xs; }
+  .btn-lg { @apply px-7 py-4 text-base; }
+
+  .card {
+    @apply rounded-2xl border border-navy-900/5 bg-white shadow-card;
+  }
+  .card-hover { @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-gold; }
+  .input {
+    @apply w-full rounded-xl border border-navy-900/12 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-900/35 focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-300/50;
+  }
+  .label { @apply mb-1.5 block text-sm font-semibold text-navy-800; }
+  .badge { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold; }
+  .badge-gold { @apply badge bg-gold-100 text-gold-700; }
+  .badge-green { @apply badge bg-emerald-100 text-emerald-700; }
+  .badge-red { @apply badge bg-red-100 text-red-700; }
+  .badge-blue { @apply badge bg-sky-100 text-sky-700; }
+  .badge-gray { @apply badge bg-navy-800/8 text-navy-700; }
+
+  .ornament {
+    @apply relative flex items-center justify-center gap-3;
+  }
+  .ornament::before, .ornament::after {
+    content: '';
+    @apply h-px w-12 bg-gradient-to-r from-transparent to-gold-500/60;
+  }
+  .ornament::after { @apply bg-gradient-to-l from-transparent to-gold-500/60; }
+
+  .glass-dark { @apply border border-white/10 bg-navy-900/80 backdrop-blur-md; }
+  .arabic-text { @apply font-arabic text-gold-300/90; }
+  .link-gold { @apply font-semibold text-gold-600 underline-offset-4 hover:underline; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .bg-pattern { @apply bg-arabian-pattern; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
